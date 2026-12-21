@@ -141,6 +141,13 @@ h2 {
   font-weight: bold;
 }
 
+#artistChart {
+  display: none; /* hidden until there is history */
+  background-color: white;
+  padding: 10px;
+  border-radius: 4px;
+}
+
 /* identify*/
 .identify-layout {
   display: flex;
@@ -215,6 +222,29 @@ h2 {
   font-size: 18px;
   font-weight: bold;
   margin-top: 5px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  background-color: white;
+}
+
+th {
+  background-color: #333333;
+  color: white;
+}
+
+th,
+td {
+  border: 1px solid #dddddd;
+  padding: 8px;
+  text-align: left;
+}
+
+td a {
+  color: #ff5500;
+  font-weight: bold;
 }
 
 /* phones*/

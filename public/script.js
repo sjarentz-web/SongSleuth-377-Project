@@ -9,6 +9,7 @@ var selectedFile = null; //the clip that gets sent to the server
 var waveform = null; //wavesurfer, replaced for each new clip
 var recorder = null; //mediarecorder while recording
 var recordedChunks = [];
+var artistChart = null;
 
 //upload
 function setUpUpload() {
@@ -198,6 +199,13 @@ async function identifySong() {
     }
 
     showResult(data);
+
+    //cached results are already in the database
+    if (!data.cached) {
+      await saveSearch(data);
+    }
+
+    loadHistory();
   } catch (error) {
     loading.style.display = 'none';
     identifyButton.disabled = false;
@@ -234,7 +242,130 @@ function showResult(song) {
   card.style.display = 'block';
 }
 
+//history
+async function saveSearch(song) {
+  try {
+    await fetch('/api/history', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(song)
+    });
+  } catch (error) {
+    console.log('Could not save the search', error);
+  }
+}
+
+async function loadHistory() {
+  var tableBody = document.getElementById('historyTableBody');
+
+  try {
+    var response = await fetch('/api/history?limit=10');
+    var data = await response.json();
+
+    tableBody.innerHTML = '';
+
+    if (data.length === 0) {
+      tableBody.innerHTML = '<tr><td colspan="4">No searches yet</td></tr>';
+      return;
+    }
+
+    for (var i = 0; i < data.length; i++) {
+      var search = data[i];
+      var date = new Date(search.created_at).toLocaleDateString();
+
+      //spotify if we have it, otherwise the all-links page
+      var listen = search.spotify_url || search.song_link;
+      var listenCell = '-';
+      if (listen) {
+        listenCell = '<a href="' + listen + '" target="_blank">Listen</a>';
+      }
+
+      tableBody.innerHTML +=
+        '<tr>' +
+        '<td>' + search.title + '</td>' +
+        '<td>' + search.artist + '</td>' +
+        '<td>' + date + '</td>' +
+        '<td>' + listenCell + '</td>' +
+        '</tr>';
+    }
+  } catch (error) {
+    tableBody.innerHTML = '<tr><td colspan="4">Could not load recent searches</td></tr>';
+    console.log(error);
+  }
+}
+
+//home chart
+async function loadArtistChart() {
+  try {
+    var response = await fetch('/api/history?limit=100');
+    var data = await response.json();
+
+    if (data.length === 0) {
+      return; //placeholder text stays
+    }
+
+    //count how many times each artist shows up
+    var counts = {};
+    for (var i = 0; i < data.length; i++) {
+      var artist = data[i].artist;
+      counts[artist] = (counts[artist] || 0) + 1;
+    }
+
+    //top 5 artists
+    var topArtists = Object.keys(counts).sort(function (a, b) {
+      return counts[b] - counts[a];
+    }).slice(0, 5);
+
+    var totals = [];
+    for (var j = 0; j < topArtists.length; j++) {
+      totals.push(counts[topArtists[j]]);
+    }
+
+    drawArtistChart(topArtists, totals);
+  } catch (error) {
+    console.log('Could not load the artist chart', error);
+  }
+}
+
+function drawArtistChart(labels, totals) {
+  document.getElementById('chartPlaceholder').style.display = 'none';
+
+  var canvas = document.getElementById('artistChart');
+  canvas.style.display = 'block';
+
+  if (artistChart !== null) {
+    artistChart.destroy();
+  }
+
+  artistChart = new Chart(canvas, {
+    type: 'bar',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: 'Times Identified',
+        data: totals,
+        backgroundColor: '#ff5500',
+        borderRadius: 4,
+        maxBarThickness: 80
+      }]
+    },
+    options: {
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: { precision: 0 } //whole numbers only
+        }
+      }
+    }
+  });
+}
+
 //on page load
 if (document.getElementById('dropArea')) {
   setUpUpload();
+  loadHistory();
+}
+
+if (document.getElementById('artistChart')) {
+  loadArtistChart();
 }
