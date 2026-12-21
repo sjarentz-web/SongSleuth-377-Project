@@ -1,0 +1,20 @@
+{
+  "name": "songsleuth-377-project",
+  "version": "1.0.0",
+  "description": "SongSleuth - identify a song from an uploaded audio clip. INST377 final project.",
+  "license": "ISC",
+  "author": "Steven Arentz",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "start": "nodemon -e '*'",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.119.2",
+    "body-parser": "^2.4.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "nodemon": "^3.1.14"
+  }
+}
