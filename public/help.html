@@ -20,8 +20,65 @@
 
   <div class="content">
     <h1>Help</h1>
-    <p class="placeholder">Coming soon.</p>
+
+    <div class="help-layout">
+      <!-- sidebar guide -->
+      <aside class="help-sidebar">
+        <h3>Step by step</h3>
+        <ol>
+          <li>Go to the <a href="identify.html">Identify</a> page</li>
+          <li>Drag a clip into the box, press <b>Choose File</b>, or press <b>Record</b></li>
+          <li>Press <b>Play</b> to check the clip sounds right</li>
+          <li>Press <b>Identify Song</b></li>
+          <li>Click a listen button to open the song</li>
+        </ol>
+      </aside>
+
+      <div class="help-main">
+        <h2>Tips for a good match</h2>
+        <ul>
+          <li>Use a clear <b>10-20 second</b> clip. Longer clips do not help.</li>
+          <li>Pick a part with the main melody or chorus, not a quiet intro.</li>
+          <li>Keep background talking and noise as low as you can.</li>
+          <li>When recording, hold your device close to the speaker.</li>
+        </ul>
+
+        <h2>Common questions</h2>
+
+        <details>
+          <summary>What file types can I upload?</summary>
+          <p>Most audio files work: mp3, wav, m4a, ogg, webm and others. Files must be under 4 MB.</p>
+        </details>
+
+        <details>
+          <summary>Why didn't it find my song?</summary>
+          <p>
+            The clip may be too short, too noisy, or a live or cover version that is not in the
+            recognition database. Try a different part of the song.
+          </p>
+        </details>
+
+        <details>
+          <summary>Why won't the Record button work?</summary>
+          <p>Your browser needs permission to use the microphone. Check the lock icon next to the address bar.</p>
+        </details>
+
+        <details>
+          <summary>Is my audio saved?</summary>
+          <p>
+            No. Your clip is sent to the recognition service and then thrown away. Only the song name,
+            artist, album and links are saved for Recent Searches.
+          </p>
+        </details>
+
+        <details>
+          <summary>Why was the same file instant the second time?</summary>
+          <p>SongSleuth remembers files it has already identified and returns the saved result right away.</p>
+        </details>
+      </div>
+    </div>
   </div>
 
+  <script src="script.js"></script>
 </body>
 </html>
