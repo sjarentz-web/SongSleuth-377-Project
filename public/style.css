@@ -191,6 +191,32 @@ h2 {
   margin: 15px 0;
 }
 
+.loading {
+  display: none; /* shown while the server works */
+  color: #ff5500;
+  font-weight: bold;
+}
+
+.result-card {
+  display: none; /* hidden until a song is found */
+  background-color: white;
+  border-left: 6px solid #ff5500;
+  border-radius: 4px;
+  padding: 15px 20px;
+  margin-top: 15px;
+}
+
+.result-card h2 {
+  margin: 0;
+}
+
+.result-card .artist {
+  color: #ff5500;
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
 /* phones*/
 @media (max-width: 700px) {
   nav {

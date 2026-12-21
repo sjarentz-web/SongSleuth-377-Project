@@ -40,7 +40,12 @@
           <button id="playButton" class="btn secondary" onclick="playPause()">Play</button>
         </div>
 
-        <button id="identifyButton" class="btn big" disabled>Identify Song</button>
+        <button id="identifyButton" class="btn big" onclick="identifySong()" disabled>Identify Song</button>
+
+        <p id="loading" class="loading">Listening to your clip...</p>
+
+        <!-- result -->
+        <div id="resultCard" class="result-card"></div>
       </div>
     </div>
   </div>

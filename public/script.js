@@ -165,6 +165,75 @@ async function toggleRecording() {
   }, MAX_RECORD_TIME);
 }
 
+//identify
+async function identifySong() {
+  if (selectedFile === null) {
+    alert('Please upload or record a clip first');
+    return;
+  }
+
+  var identifyButton = document.getElementById('identifyButton');
+  var loading = document.getElementById('loading');
+
+  var form = new FormData();
+  form.append('file', selectedFile);
+
+  identifyButton.disabled = true;
+  loading.style.display = 'block';
+  document.getElementById('resultCard').style.display = 'none';
+
+  try {
+    var response = await fetch('/api/identify', {
+      method: 'POST',
+      body: form
+    });
+    var data = await response.json();
+
+    loading.style.display = 'none';
+    identifyButton.disabled = false;
+
+    if (!response.ok) {
+      alert(data.message);
+      return;
+    }
+
+    showResult(data);
+  } catch (error) {
+    loading.style.display = 'none';
+    identifyButton.disabled = false;
+    alert('Something went wrong identifying the song');
+    console.log(error);
+  }
+}
+
+function showResult(song) {
+  var card = document.getElementById('resultCard');
+
+  var links = '';
+  if (song.spotify_url) {
+    links += '<a class="btn listen" href="' + song.spotify_url + '" target="_blank">Spotify</a>';
+  }
+  if (song.apple_music_url) {
+    links += '<a class="btn listen" href="' + song.apple_music_url + '" target="_blank">Apple Music</a>';
+  }
+  if (song.deezer_url) {
+    links += '<a class="btn listen" href="' + song.deezer_url + '" target="_blank">Deezer</a>';
+  }
+  if (song.song_link) {
+    links += '<a class="btn listen secondary" href="' + song.song_link + '" target="_blank">All Links</a>';
+  }
+
+  card.innerHTML =
+    '<h2>' + song.title + '</h2>' +
+    '<p class="artist">' + song.artist + '</p>' +
+    '<p><b>Album:</b> ' + (song.album || 'Unknown') + '</p>' +
+    '<p><b>Released:</b> ' + (song.release_date || 'Unknown') + '</p>' +
+    '<p><b>Label:</b> ' + (song.label || 'Unknown') + '</p>' +
+    '<div class="links">' + links + '</div>';
+
+  card.style.display = 'block';
+}
+
 //on page load
 if (document.getElementById('dropArea')) {
   setUpUpload();
