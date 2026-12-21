@@ -141,13 +141,70 @@ h2 {
   font-weight: bold;
 }
 
+/* identify*/
+.identify-layout {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+}
+
+.identify-main {
+  flex: 3;
+}
+
+.identify-side {
+  flex: 2;
+}
+
+.drop-area {
+  background-color: white;
+  border: 2px dashed #cccccc;
+  border-radius: 4px;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.drop-area.drag-over {
+  border-color: #ff5500;
+  background-color: #fff1ea;
+}
+
+#fileInput {
+  display: none; /* the label works as the button */
+}
+
+.file-name {
+  color: #666666;
+}
+
+.btn.recording {
+  background-color: #cc0000;
+  color: white;
+  border-color: #cc0000;
+}
+
+.preview-box {
+  display: none; /* hidden until a clip is picked */
+  background-color: white;
+  border-radius: 4px;
+  padding: 15px;
+  margin: 15px 0;
+}
+
 /* phones*/
 @media (max-width: 700px) {
   nav {
     flex-direction: column;
   }
 
-  .steps {
+  .steps,
+  .identify-layout {
     flex-direction: column;
+  }
+
+  .identify-main,
+  .identify-side {
+    width: 100%;
+    box-sizing: border-box;
   }
 }
